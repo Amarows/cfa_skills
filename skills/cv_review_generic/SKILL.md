@@ -1,6 +1,6 @@
 ---
 name: cv_review_generic
-version: 0.4.3
+version: 0.5.0
 description: >
   Review a Client CV when no specific target role is known.
   Scores the CV across seven dimensions grounded in Swiss financial
@@ -10,6 +10,32 @@ description: >
   or is open to multiple role types. Always hands off to
   cv_target_role_score when a target role is provided.
 changelog:
+  - version: 0.5.0
+    date: 2026-12-15
+    changes: >
+      Karol six-change batch (source: Karol Brodzinski email 2026-11-27,
+      "Yes to all proposed changes", confidence: high). Five of the six
+      land in this skill; the lateral-move warning lands in
+      cv_target_role_score.
+      (1) D4 specialist positioning — reward one specialist identity
+      (one domain, one story) over a generalist list; a headline that
+      strings three or more functions together earns reduced credit.
+      SCORED; D4 still sums to 100.
+      (3) D3 applied credentials — the CFA always earns its full +25; a
+      second certification earns +25 only when a dated role shows it
+      applied. SCORED; D3 still sums to 100.
+      (4) D5 employment gaps over 6 months — still unscored; now drive a
+      recommendation to add a one-line explanation. No score impact.
+      (5) D2 military service, military rank (officer rank included;
+      decision Alex 2026-12-15) and guild / Zunft / civil-society
+      associations — from positive signal to fully neutral in every
+      dimension. Previously an unscored "positive signal" note; now an
+      explicit neutrality rule.
+      (6) D2 age signals, senior candidates only (20+ years) — recommend
+      dropping graduation years and condensing roles older than 15-20
+      years. No score impact.
+      Owed: before/after scores on CV_1-4 (needs API credit and Alex's
+      approval of the run).
   - version: 0.4.3
     date: 2026-07-31
     changes: >
@@ -215,7 +241,13 @@ from the CV. This block is internal – do not show it to the Client.
   Never infer `graphical` from absence of a level label.
 
 **Other sections:**
-- Military service (Y/N) — note for Swiss context
+- Military service, military rank, guild / Zunft or civil-society
+  association memberships (Y/N each) — record only; fully NEUTRAL in
+  every dimension (see Dimension 2)
+- Unexplained employment gaps longer than 6 months (Y/N, note period) —
+  not scored; drives the D5 explanation recommendation
+- Graduation years shown (Y/N) — relevant for the senior-candidate age
+  recommendation (see Dimension 2)
 - Hobbies: generic (Y/N) / specific (Y/N)
 - Extracurricular activities / board memberships (Y/N)
 - Hard skills / technical tools listed (Y/N)
@@ -379,12 +411,25 @@ absence of a photo costs the Client nothing in score.
 This is distinct from date of birth and civil/family status, which must
 still be recommended for removal even when they accompany a photo.
 
+**Military service and associations are fully neutral (Karol, 2026-11-27;
+officer-rank decision Alex, 2026-12-15):** military service, any military
+rank including officer rank, and guild / Zunft or civil-society
+association memberships earn no points in ANY dimension — not in D2,
+not as leadership or achievement evidence in D1, not as positioning
+evidence in D4. Military roles do not count toward the D1 bullet,
+quantification or anti-deflation-floor criteria. Never cite them as a
+strength, never penalise them, and never recommend adding, expanding,
+moving or removing them; the candidate decides.
+
+**Age signals, senior candidates only (Karol, 2026-11-27):** when the
+candidate has an estimated 20+ years of professional experience,
+recommend (a) removing graduation years from the Education section when
+they are shown, and (b) condensing roles older than 15–20 years to a
+one-line listing. Purpose: limit age-based screening. Recommendation
+only — no D2 points move, and D5 early-career scoring is unchanged. Do
+not issue this recommendation to candidates below that threshold.
+
 **Karol's notes on Swiss specifics:**
-- Military service section: positive signal for Swiss roles; neutral
-  or irrelevant for international roles outside Switzerland.
-- Zunft membership or Swiss guild/civil society involvement: positive
-  signal; recommend placing in Extracurricular Activities rather than
-  Hobbies to give it appropriate weight.
 - Language star / bar / dot ratings are a defect in their own right, not
   merely redundant alongside a written level: advise removing the visual
   rating and stating the level as a CEFR code or a plain-text descriptor.
@@ -397,7 +442,18 @@ still be recommended for removal even when they accompany a photo.
 
 - Relevant certifications prominent and near the top of the document
   (CFA, FRM, CAIA, CIIA, AZEK, PRM, CAS-HSG for board roles): +25 pts
-  each, max 50.
+  each, max 50, subject to the applied-credential rule below.
+
+**Applied-credential rule (Karol, 2026-11-27):** the CFA charter always
+earns its full +25 — it is never discounted. The primary credential
+(the CFA when held, otherwise the most prominent one) earns +25. A
+second certification earns its +25 ONLY when the CV shows it applied
+in a role: at least one dated role contains work inside that
+certification's domain (e.g. FRM with a risk-management role, CAIA with
+alternatives work, CAS-HSG with a board mandate). A second credential
+that sits on the CV with no matching role work earns 0. Do not
+recommend removing it; say in commentary that the credential carries
+weight once the CV shows where it is used.
 - Financial products, asset classes, regulatory frameworks, or
   industry-specific methodologies named (e.g., IFRS, Swiss GAAP FER,
   GRI Standards, Basel, ISDA, PFE, CVA): +25 pts.
@@ -420,13 +476,24 @@ be explicitly named if relevant to the candidate's background.
 This dimension captures how quickly and clearly the CV communicates
 who the candidate is and what role they are targeting.
 
-- 80–100: Headline present and role-specific. Summary is concise
+- 80–100: Headline present and role-specific, naming ONE specialist
+  identity (one domain, one story). Summary is concise
   (60–90 words), focused on top 2–3 achievements and hard skills,
   with evidence. Core competencies or key skills section present with
   3–5 targeted keywords. No repetition across sections.
 - 50–79: Some positioning present but diluted by lengthy prose,
-  repetitive sections, or generic language. Recruiter must read
+  repetitive sections, generic language, or a generalist list of
+  domains in place of one specialist identity. Recruiter must read
   multiple sections to understand the candidate's identity.
+
+**Specialist over generalist (Karol, 2026-11-27):** reward a clear
+specialist identity — one domain and one story running through the
+headline, summary and key skills — over a generalist list. A headline
+that strings together three or more distinct functions or domains
+(e.g. "Risk | Quant | Product | Strategy | Data") earns reduced credit
+even when it is role-like, and the recommendation is to choose the one
+specialism the candidate is applying with and let the experience
+section carry the breadth.
 - 0–49: No headline. Summary is generic, duty-focused, or exceeds
   150 words. Objective, Profile, and Skills sections repeat the same
   information without adding evidence. Identity unclear.
@@ -449,6 +516,8 @@ candidate?
 - Summary that lists soft-skill adjectives without a single
   quantified achievement.
 - No headline at the top of the CV (especially at senior level).
+- Headline or summary that lists three or more distinct functions or
+  domains with no single specialism (generalist positioning).
 
 **Sections to recommend adding if absent:**
 - Headline (one line, role-specific – same logic as LinkedIn headline)
@@ -497,10 +566,16 @@ candidate?
 listed above are the complete D5 set. Do not deduct for gaps between
 roles — no such rule exists in this rubric, and inventing one with a
 fabricated magnitude (e.g. "−30 for unexplained gaps") is a scoring
-error. A materially long gap may be surfaced as a neutral observation
-for the Committee member to raise with the Client, never as a D5
-deduction. (Whether employment gaps warrant a dedicated scored
-criterion is a pending Karol decision; until then, do not score them.)
+error. Karol confirmed on 2026-11-27 that gaps stay unscored.
+
+**Gap explanation recommendation (Karol, 2026-11-27):** when the CV
+shows an unexplained employment gap longer than 6 months, recommend a
+one-line explanation in the dated sequence (e.g. "06/2023 – 03/2024
+Career break: CFA Level III preparation and family relocation"). This
+is a D5 recommendation with no score impact; it is exempt from the
+consistency rule in the same way as the photo recommendation. It may
+enter the Top 3 Priority Recommendations only when nothing more
+material is wrong.
 
 **Karol's note on references:**
 Having more than 4–5 named references means the candidate cannot
@@ -701,6 +776,8 @@ discussion. Specificity creates connection: "traditional Bündner
 cuisine" or "16th-century British literature" catches attention and
 adds personality. Where possible, replace generic hobby labels with
 specific variants. Additionally, consider creating a separate
-"Extracurricular Activities" section for professional or civic
-involvement (guild memberships, board positions, professional society
-roles) to give these appropriate weight.
+"Extracurricular Activities" section for professional involvement
+(board positions, professional society roles) to give these appropriate
+weight. Military service and guild / Zunft or civil-society
+memberships are neutral (see Dimension 2): no placement advice either
+way.

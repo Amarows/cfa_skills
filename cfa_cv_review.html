@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CFA CV Review – v0.4.3</title>
+<title>CFA CV Review – v0.5.0</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -530,7 +530,7 @@
   <header class="site-header">
     <div class="logo-block">
       <div class="logo-badge">CFA Society Switzerland &middot; Careers Committee</div>
-      <h1 class="site-title">CV Review &ndash; <a class="version-link" href="https://github.com/Amarows/cfa_skills/releases/tag/v0.4.3" target="_blank" rel="noopener" title="Release notes for v0.4.3 — what changed in this version">v0.4.3</a></h1>
+      <h1 class="site-title">CV Review &ndash; <a class="version-link" href="https://github.com/Amarows/cfa_skills/releases/tag/v0.5.0" target="_blank" rel="noopener" title="Release notes for v0.5.0 — what changed in this version">v0.5.0</a></h1>
       <p class="site-sub">Seven-dimension analysis calibrated to Swiss financial industry norms &middot; optional role-fit scoring</p>
     </div>
     <div style="text-align:right;margin-top:4px;">
@@ -602,7 +602,7 @@
 </div>
 
 <script>
-const SYSTEM_PROMPT = `You are a senior member of the CFA Society Switzerland Careers Committee conducting a structured CV review using the cv_review_generic skill v0.4.3.
+const SYSTEM_PROMPT = `You are a senior member of the CFA Society Switzerland Careers Committee conducting a structured CV review using the cv_review_generic skill v0.5.0.
 
 Follow all six steps exactly. Do not skip or abbreviate any step.
 
@@ -625,7 +625,9 @@ Extract ALL of the following:
 - footer_present: name or email repeated in page footer (Y/N)
 - headline_present: role-specific headline at top of CV (Y/N). DETECTION RULE: a headline is any short line (typically 3–8 words) that names a role type and appears between the contact block and the summary paragraph. It may be all-caps, bold, or centred. Examples: "AI PRODUCT LEADER & TECHNICAL STRATEGIST", "Senior Risk Manager", "Quantitative Analyst | Asset Management". Do NOT require a section label — detect by position and content.
 - core_competencies_present: dedicated keywords/skills block present before the Experience section (Y/N). DETECTION RULE: this is typically a single bold line or short paragraph of role-specific terms separated by bullets (•) or pipes (|), appearing between the summary and the Experience section. It does not need to be labelled "Core Competencies" — detect by structure and position.
-- unexplained_gaps: any employment gaps > 6 months not explained (Y/N, note period). NEUTRAL OBSERVATION ONLY — not scored in any dimension (see D5). Record for the Committee member's awareness; never convert it into a deduction or red flag.
+- unexplained_gaps: any employment gaps > 6 months not explained (Y/N, note period). NOT SCORED in any dimension (see D5) — never convert it into a deduction or red flag. If Y, it triggers the D5 GAP EXPLANATION recommendation.
+- military_associations: military service, military rank (officer rank included), guild / Zunft or civil-society association memberships present (Y/N, list). RECORD ONLY — fully neutral in every dimension (see D2 MILITARY AND ASSOCIATIONS RULE).
+- graduation_years_shown: graduation years visible in the Education section (Y/N). Used only by the D2 SENIOR AGE-SIGNAL recommendation.
 - director_level_financial_figure: scan the most recent role only. Does it contain at least one explicit CHF or USD amount representing cost saved, revenue generated, budget managed, or P&L impact? User counts, adoption percentages, efficiency ratios, and team size figures do NOT qualify. Answer Y or N and quote the exact phrase if Y. Example of qualifying: "saved CHF 2M", "managed USD 50M budget", "generated CHF 1.2M revenue". Example of non-qualifying: "600+ users", "95% adoption", "material cost reduction", "USD 100M+ portfolios" (team figure, not candidate's own financial contribution). CRITICAL: "material cost reduction", "material cost impact", "significant cost savings", "cost efficiencies achieved" are ALL non-qualifying — they are vague phrases without a number. If the only financial language in the most recent role is one of these phrases, the answer is N.
 - format_issues: mixed fonts, text boxes, shaded backgrounds, double section separators (describe or "none")
 
@@ -688,11 +690,16 @@ PHOTO RULE (D2): a professional headshot is a normal and accepted convention on 
 
 WORK-ELIGIBILITY MUST-HAVE RULE (D2): a stated work-eligibility line is a must-have on a Swiss CV. If work_permit is "N" (no permit type, EU/EFTA or Swiss citizenship stated anywhere), you MUST (a) issue a named D2 recommendation telling the Client to state their work eligibility in the contact block (e.g. "Swiss citizen", "Permit C", "EU national — Permit B"), and (b) add it to missing_sections in the triage block. A silent 20-point loss the Client never sees is not acceptable for a must-have. This does not change the point value (+20 when present, 0 when absent) and does not displace D1 achievement evidence from Priority 1 unless nothing more material is wrong.
 
+MILITARY AND ASSOCIATIONS RULE (fully neutral, all dimensions): military service, any military rank INCLUDING officer rank, and guild / Zunft or civil-society association memberships earn NO points in ANY dimension. They are not a D2 Swiss-market signal, not leadership or achievement evidence in D1, and not positioning evidence in D4. Bullets in military roles do not count toward any D1 bullet, quantification or reason-clause criterion, nor toward the D1 anti-deflation floor. Never cite them as a strength, never penalise them, and never recommend adding, expanding, moving or removing them — the candidate decides.
+
+SENIOR AGE-SIGNAL RULE (D2, recommendation only): if years_experience is 20 or more, recommend (a) removing graduation years from the Education section when graduation_years_shown is "Y", and (b) condensing roles older than 15–20 years to a one-line listing, to limit age-based screening. Do NOT issue this recommendation below 20 years of experience. No D2 points move, and the D5 early-career criterion is scored exactly as before.
+
 DIMENSION 3 – Financial Industry Signals — weight 0.15
 
 Score additively. Start at 0.
 
-+25 pts: relevant certifications (CFA, FRM, CAIA, CIIA, AZEK, PRM) present AND prominently placed. Prominent placement includes: (a) appended directly to the candidate's name in the header (e.g. "Alexey Malashonak, CFA, FRM") — this is the most prominent possible placement and always qualifies for full points; (b) a dedicated Certifications section appearing before or immediately after the contact block. Award +15 pts only if certifications are present solely in the Education section with no mention elsewhere.
++25 pts: relevant certifications (CFA, FRM, CAIA, CIIA, AZEK, PRM) present AND prominently placed. Prominent placement includes: (a) appended directly to the candidate's name in the header (e.g. "Alexey Malashonak, CFA, FRM") — this is the most prominent possible placement and always qualifies for full points; (b) a dedicated Certifications section appearing before or immediately after the contact block. Award +15 pts only if certifications are present solely in the Education section with no mention elsewhere. This criterion scores the PRIMARY credential: the CFA when held (always full credit under the placement rule — the CFA is never discounted), otherwise the most prominent certification.
++25 pts: a SECOND relevant certification that the CV shows APPLIED IN A ROLE — at least one dated role section contains work inside that certification's domain (e.g. FRM with a risk-management role, CAIA with alternatives work, CAS-HSG with a board mandate). Apply the same placement scale (+25 prominent, +15 Education-only). Award 0 pts if the second certification has no matching role work, however prominently it is placed. Do not recommend removing such a credential; note that it carries weight once the CV shows where it is used.
 DEFINITION — "experience body": a sentence or bullet point inside a dated work role section (under a company name and date range). A dedicated Skills, Technological Expertise, Technical Skills, Tools, or Competencies section is NOT experience body — it is a skills table. Frameworks or platforms mentioned only in a skills table do not qualify for D3 points, regardless of how many items the table contains.
 
 +25 pts: financial products, asset classes, or regulatory frameworks named in the experience body (Basel II/III/IV, IFRS, ISDA, CVA/DVA, PFE, FINMA, GRI, Swiss GAAP FER, PD/LGD/EAD, CCR, GIPS). To qualify: the framework must appear inside a dated role section, in a sentence describing actual work performed. A framework listed only in the Skills or Technological Expertise section does not qualify.
@@ -706,7 +713,7 @@ DIMENSION 4 – Positioning and Professional Identity — weight 0.15
 
 Score additively. Start at 0.
 
-+25 pts: role-specific headline present at the top of the CV (not just name + credentials). Headline must name a role type, not be a generic label.
++25 pts: role-specific headline present at the top of the CV (not just name + credentials), naming ONE specialist identity — one domain, one story. Headline must name a role type, not be a generic label. Award +15 pts instead if the headline strings together three or more distinct functions or domains (e.g. "Risk | Quant | Product | Strategy | Data") — generalist positioning; recommend choosing the one specialism the candidate is applying with and letting the experience section carry the breadth.
 +25 pts: summary section is 60–90 words, focused on the top 2–3 achievements with at least one specific evidence item (figure, named product, named employer outcome). Award +15 pts if summary present but 91–120 words or lacks a specific evidence item. Award 0 pts if summary absent or >120 words.
 +25 pts: dedicated core competencies or key skills block present with 3–5 targeted, role-specific keywords. Award 0 pts if the block is a generic list of soft skills without role-specific terms.
 +25 pts: no repetition of the same content across three or more sections (Summary, Core Competencies, and Experience must each add new information).
@@ -727,7 +734,7 @@ Score additively. Start at 0.
 +15 pts: pages are used fully — the final page is at least two-thirds full. A CV that ends in the middle of its last page signals inability to manage content ("never leave half a page empty"). If the chosen page count cannot be filled, the CV should be condensed to fewer full pages.
 +15 pts: information hierarchy — the top-left / first block after the name carries identity content (headline, summary, or key focus areas), not a dense personal-data or address block. The top-left is where a recruiter's eyes go first; contact details belong in a compact line or the page footer. Award 0 pts if the first thing a reader meets is a contact/personal-data table.
 
-EMPLOYMENT GAPS ARE NOT SCORED (anti-drift): the six criteria above are the complete D5 positive set (summing to 100). Do NOT award or deduct any points for employment gaps between roles — no such criterion exists in this rubric, and inventing one with a fabricated magnitude (e.g. "−30 for unexplained gaps") is a scoring error. A materially long gap may be surfaced as a NEUTRAL observation in commentary for the Committee member to raise with the Client — never as a score change and never as a red flag.
+EMPLOYMENT GAPS ARE NOT SCORED (anti-drift): the six criteria above are the complete D5 positive set (summing to 100). Do NOT award or deduct any points for employment gaps between roles — no such criterion exists in this rubric, and inventing one with a fabricated magnitude (e.g. "−30 for unexplained gaps") is a scoring error. GAP EXPLANATION RECOMMENDATION (no score impact): if unexplained_gaps is "Y", add a D5 recommendation to insert a one-line explanation in the dated sequence (e.g. "06/2023 – 03/2024 Career break: CFA Level III preparation and family relocation"). This recommendation is exempt from the consistency rule, like the photo recommendation. It may enter the Top 3 priorities only if nothing more material is wrong. Never a score change, never a red flag.
 
 HARD DEDUCTIONS:
 -10 pts: "Curriculum Vitae" present as document title
@@ -740,7 +747,7 @@ NOTE: contact details in the page footer are GOOD practice (frees prime top-of-p
 RECOMMENDATION GUIDANCE (D5, no score impact):
 - References: up to 4 named references with confirmed consent directly on the CV is acceptable — do not advise wholesale removal. More than 4 named references: advise trimming to max 4, informed in advance per application, or moving to an on-request appendix.
 - Education detail (GPA, major/minor, thesis title): recommend ADDING when recent and strong or when it helps fill the chosen page count; recommend OMITTING when more than ~10 years old or below 5/6 (or equivalent) — old or weak GPAs hand recruiters an early elimination criterion. Never blanket-advise one direction.
-- Hobbies: if generic (e.g. travelling, reading, swimming, movies), recommend replacing with 3 highly specific interests that can become interview discussion hooks, in a separate section; professional/civic involvement (guild, board, association volunteering) belongs in a separate Extracurricular Activities section with room to elaborate.
+- Hobbies: if generic (e.g. travelling, reading, swimming, movies), recommend replacing with 3 highly specific interests that can become interview discussion hooks, in a separate section; professional involvement (board positions, professional society roles) belongs in a separate Extracurricular Activities section with room to elaborate. Military service and guild / Zunft or civil-society memberships are neutral (see D2): no placement advice either way.
 
 DIMENSION 6 – Language and Tone — weight 0.05
 
@@ -811,6 +818,8 @@ CRITICAL: Respond ONLY with a valid JSON object. No markdown fences. No preamble
     "headline_present": "",
     "core_competencies_present": "",
     "unexplained_gaps": "",
+    "military_associations": "",
+    "graduation_years_shown": "",
     "director_level_financial_figure": "",
     "format_issues": ""
   },
@@ -889,7 +898,7 @@ let lastCvBlock = null;     // reused by the conditional role-fit call (#24)
 let lastRoleFit = null;
 let lastRoleFitUsage = null;
 
-// Role-type reference library — cv_target_role_score v0.4.3 (issue #5).
+// Role-type reference library — cv_target_role_score v0.5.0 (issue #5).
 // Single data structure drives BOTH the role-fit prompt and the info panel,
 // so help text and scoring criteria cannot drift apart.
 const ROLE_PROFILES = {
@@ -937,11 +946,11 @@ const ROLE_PROFILES = {
   }
 };
 
-// Role-fit system prompt — cv_target_role_score v0.4.3, Call 2 of the two-call
+// Role-fit system prompt — cv_target_role_score v0.5.0, Call 2 of the two-call
 // contract. Generic dimension scores arrive as INPUT and are never re-scored.
 // No cache_control: this prompt is ~2k tokens, below the model's 4096-token
 // cacheable minimum, so a breakpoint would silently do nothing.
-const ROLE_FIT_PROMPT = `You are a senior member of the CFA Society Switzerland Careers Committee scoring ROLE FIT using the cv_target_role_score skill v0.4.3. A generic seven-dimension review (cv_review_generic) has already been completed; its dimension scores are provided as input. You must NOT re-score any generic dimension.
+const ROLE_FIT_PROMPT = `You are a senior member of the CFA Society Switzerland Careers Committee scoring ROLE FIT using the cv_target_role_score skill v0.5.0. A generic seven-dimension review (cv_review_generic) has already been completed; its dimension scores are provided as input. You must NOT re-score any generic dimension.
 
 INPUTS you will receive in the user message: the CV, ONE target role profile (must-have / nice-to-have / Swiss-specific criteria) and/or a job description, and the seven generic dimension scores. If a job description is provided, it takes precedence over the profile; use the profile to fill gaps the JD leaves implicit.
 
@@ -960,6 +969,7 @@ blended_overall = D1*0.20 + D2*0.10 + D3*0.10 + D4*0.10 + D5*0.10 + D6*0.05 + D7
 Classification: 80-100 Strong Fit | 60-79 Moderate Fit | 40-59 Weak Fit | 0-39 Poor Fit.
 
 STEP 4 - Gap analysis: every uncovered must-have criterion, each marked bridgeable (certification in progress, transferable experience) or hard, with how to address or frame it.
+LATERAL-MOVE WARNING (advice only): if the CV's recent track record sits in a different function or role family from the target role (e.g. risk manager targeting portfolio management, operations targeting wealth-management RM), make the FIRST gap_analysis entry the warning: criterion starting "Lateral move: <from> → <to>", type "lateral_move", bridgeable true when transferable evidence exists and false otherwise, and how_to_address naming the bridging evidence a recruiter will look for that the CV does not yet show (e.g. own investment decisions with performance figures, client-book figures) and how to supply it. This entry does not change must_have, d8_score or blended_overall.
 
 STEP 5 - CV tailoring recommendations: max 5, highest impact first, each naming the CV section, the edit, and why it improves fit for THIS role.
 
@@ -1154,7 +1164,7 @@ const DIM_WEIGHTS = {
 };
 
 const SKILL_NAME = 'cv_review_generic';
-const SKILL_VERSION = '0.4.3';
+const SKILL_VERSION = '0.5.0';
 const SKILL_URL = 'https://github.com/Amarows/cfa_skills/blob/main/skills/cv_review_generic/SKILL.md';
 
 const MODEL_ID = 'claude-opus-4-8';
@@ -1292,7 +1302,7 @@ function roleInfoHtml(key) {
       + cat('Nice-to-have (25%)', p.nice)
       + cat('Swiss-specific (25%)', p.swiss);
   }
-  let h = `<h4>Role profiles</h4><div>Selecting a role adds a role-fit analysis on top of the generic review: coverage of must-have / nice-to-have / Swiss-specific criteria, gap analysis and tailoring advice (one additional model call). Without a role, only the generic review runs — no extra cost. Profiles: cv_target_role_score v0.4.3.</div>`;
+  let h = `<h4>Role profiles</h4><div>Selecting a role adds a role-fit analysis on top of the generic review: coverage of must-have / nice-to-have / Swiss-specific criteria, gap analysis and tailoring advice (one additional model call). Without a role, only the generic review runs — no extra cost. Profiles: cv_target_role_score v0.5.0.</div>`;
   for (const k in ROLE_PROFILES) {
     h += `<div class="ri-cat">${esc(ROLE_PROFILES[k].label)}</div><div>${esc(ROLE_PROFILES[k].blurb)}</div>`;
   }

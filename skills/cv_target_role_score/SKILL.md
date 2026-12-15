@@ -1,6 +1,6 @@
 ---
 name: cv_target_role_score
-version: 0.4.3
+version: 0.5.0
 description: >
   Score and review a Client CV against one or more specific target
   roles in the Swiss financial industry. Extends cv_review_generic
@@ -8,6 +8,17 @@ description: >
   Use when the Client has identified a specific role, job posting,
   or role type they are targeting.
 changelog:
+  - version: 0.5.0
+    date: 2026-12-15
+    changes: >
+      Lateral-move warning (source: Karol Brodzinski email 2026-11-27,
+      change 2 of six, confidence: high). When the CV's track record sits
+      in a different function or role family from the target, the gap
+      analysis now opens with an explicit lateral-move entry naming the
+      missing bridging evidence. Advice only — must-have coverage, D8 and
+      the blended score are unchanged. No JSON schema change: the entry
+      reuses `gap_analysis` with `type` "lateral_move". The other five
+      changes of the batch land in cv_review_generic v0.5.0.
   - version: 0.4.3
     date: 2026-07-31
     changes: >
@@ -192,6 +203,19 @@ For each must-have criterion NOT covered in the CV:
 For each nice-to-have criterion NOT covered:
 - Note it briefly; do not overweight
 
+**Lateral-move warning (Karol, 2026-11-27):** when the CV's recent
+track record sits in a different function or role family from the
+target role (e.g. risk manager targeting portfolio management,
+operations targeting wealth-management RM), warn explicitly. State the
+move ("lateral move: credit risk → portfolio management"), name the
+bridging evidence a recruiter will look for and that the CV does not
+yet show (e.g. own investment decisions with performance figures,
+client-book figures), and say how the Client could supply it. In the
+web JSON this is the FIRST `gap_analysis` entry, with `criterion`
+starting "Lateral move:", `type` "lateral_move", `bridgeable` true when
+transferable evidence exists and false otherwise. Advice only: it does
+not change the must-have coverage score or D8.
+
 ## Step 4 – CV Tailoring Recommendations
 
 Provide specific edits the Client should make to their CV to improve
@@ -246,7 +270,8 @@ no markdown fences, exact schema:
 }
 ```
 
-Rules: `gap_analysis` covers every uncovered must-have criterion;
+Rules: `gap_analysis` covers every uncovered must-have criterion,
+preceded by the lateral-move entry when one applies (Step 3);
 `tailoring_recommendations` max 5, highest impact first;
 `blended_overall` computed exactly from the passed-in generic scores
 and `d8_score` using the blended weights; `fit_classification` from
